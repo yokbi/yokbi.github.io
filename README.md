@@ -19,9 +19,9 @@ Plain HTML/CSS/JS, no build step.
 - `night-market/` — Night Market Tycoon support page and privacy policy (`privacy/`, EN + TR on one page). Source of
   truth is `site/` in the `nightmarket` repository; the store listings and consoles link to these URLs, so do not
   move them.
-- `kahve/` — Kahveciler Kralı support page and privacy policy (`privacy/`, EN + TR on one page). Source of
-  truth is `docs/site/kahve/` in the `kahvehanegame` repository; App Store Connect links to these URLs, so do not
-  move them.
+- `kahve/` — Kahveciler Kralı support page and privacy policy (`privacy/`, EN + TR on one page). These files are
+  the only copy (the `kahvehanegame` repository has no site folder); App Store Connect links to these URLs, so do
+  not move them.
 - `okaan-run/` — OKAAN RUN support page and privacy policy (EN + TR on one page).
 - Support page + `privacy/` (EN + TR on one page) for every other Yokbi game. Each game's
   `docs/YAYIN-STANDARDI.md` lists its URLs; store listings link to them, so do not move them once a game is

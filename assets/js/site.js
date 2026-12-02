@@ -13,13 +13,13 @@
       heroP2: "Basın, gece hayatı, para, menajer: her seçimin bedeli var",
       heroP3: "Maaş, prim ve serbest kalma bedeli için pazarlık",
       storeSoonSmall: "Çok yakında", heroMore: "Oyun hakkında",
-      statGames: "oyun yapımda", statPlatforms: "platform: iOS, Android, PC, Web",
+      statGames: "oyun", statLive: "oyun App Store'da", statPlatforms: "platform: iOS, Android, PC, Web",
       statLangs: "Türkçe ve İngilizce",
       gamesTitle: "Oyunlar",
       gamesLead: "Bitenler, yapımda olanlar ve henüz masada duran fikirler. Hepsi tek bir masadan çıkıyor.",
-      fAll: "Tümü", fsport: "Spor", ftycoon: "İşletme", fcasual: "Casual", fpuzzle: "Bulmaca ve parti",
-      ssoon: "Yakında", sdev: "Yapımda", sproto: "Prototip",
-      open: "İncele",
+      fAll: "Tümü", flive: "Yayında", fsport: "Spor", ftycoon: "İşletme", fcasual: "Casual", fpuzzle: "Bulmaca ve parti",
+      slive: "Yayında", ssoon: "Yakında", sdev: "Yapımda", sproto: "Prototip",
+      open: "İncele", getOn: "İndir",
       studioTitle: "Nasıl oyun yapıyoruz",
       v1t: "Önce oyun", v1: "Kısa oturumlarda bile anlamı olan, cebinde taşıyabileceğin oyunlar. Süs değil, karar ve sonuç.",
       v2t: "Adil reklam", v2: "Reklam oyunun önüne geçmemeli. Kötü bir anın ardından reklam göstermiyoruz; ödüllü reklamlar hep isteğe bağlı.",
@@ -38,13 +38,13 @@
       heroP2: "The press, nights out, money, your agent: every choice has a price",
       heroP3: "Negotiate the wage, the bonus and the release clause",
       storeSoonSmall: "Coming soon", heroMore: "About the game",
-      statGames: "games in the making", statPlatforms: "platforms: iOS, Android, PC, Web",
+      statGames: "games", statLive: "games on the App Store", statPlatforms: "platforms: iOS, Android, PC, Web",
       statLangs: "Turkish and English",
       gamesTitle: "Games",
       gamesLead: "Finished, in the making, and still on the drawing board. All from one desk.",
-      fAll: "All", fsport: "Sports", ftycoon: "Tycoon", fcasual: "Casual", fpuzzle: "Puzzle & party",
-      ssoon: "Coming soon", sdev: "In development", sproto: "Prototype",
-      open: "Details",
+      fAll: "All", flive: "Out now", fsport: "Sports", ftycoon: "Tycoon", fcasual: "Casual", fpuzzle: "Puzzle & party",
+      slive: "Out now", ssoon: "Coming soon", sdev: "In development", sproto: "Prototype",
+      open: "Details", getOn: "Get it on",
       studioTitle: "How we make games",
       v1t: "Game first", v1: "Games that mean something even in a short session. Not decoration: decisions and consequences.",
       v2t: "Fair ads", v2: "Ads should never get in the way. No ad after a bad moment, and rewarded ads are always optional.",
@@ -110,8 +110,8 @@
   function renderFilters() {
     var box = document.getElementById("filters");
     box.innerHTML = "";
-    ["all", "sport", "tycoon", "casual", "puzzle"].forEach(function (f) {
-      var count = f === "all" ? GAMES.length : GAMES.filter(function (g) { return g.group === f; }).length;
+    ["all", "live", "sport", "tycoon", "casual", "puzzle"].forEach(function (f) {
+      var count = GAMES.filter(function (g) { return matches(g, f); }).length;
       var b = el("button", "chip" + (f === filter ? " on" : ""),
         esc(UI[lang][f === "all" ? "fAll" : "f" + f]) + " <span>" + count + "</span>");
       b.type = "button";
@@ -121,19 +121,30 @@
     });
   }
 
+  function matches(g, f) {
+    return f === "all" || (f === "live" ? g.status === "live" : g.group === f);
+  }
+
+  var APPLE = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8 0 0-2.5-1-2.5-3.9zM14 5.4c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>';
+
   function renderGrid() {
     var box = document.getElementById("grid");
     box.innerHTML = "";
-    GAMES.filter(function (g) { return filter === "all" || g.group === filter; }).forEach(function (g) {
-      var card = el(g.link ? "a" : "article", "card status-" + g.status + (g.id === "no9" ? " featured" : ""));
-      if (g.link) card.href = g.link;
+    GAMES.filter(function (g) { return matches(g, filter); }).forEach(function (g) {
+      var card = el("article", "card status-" + g.status + (g.link ? " linked" : "") + (g.id === "no9" ? " featured" : ""));
+      var title = g.link ? '<a class="card-link" href="' + g.link + '">' + esc(g.name) + "</a>" : esc(g.name);
+      var stores = (g.stores || []).map(function (st) {
+        return '<a class="store" href="' + st.url + '" target="_blank" rel="noopener">' + APPLE +
+          '<span><small>' + esc(UI[lang].getOn) + "</small>" + esc(st.name) + "</span></a>";
+      }).join("");
       card.innerHTML =
         '<div class="card-art">' + art(g) + "</div>" +
         '<div class="card-body">' +
           '<div class="card-top"><span class="badge">' + esc(UI[lang]["s" + g.status]) + "</span>" +
           '<span class="genre">' + esc(g.genre[lang]) + "</span></div>" +
-          "<h3>" + esc(g.name) + "</h3>" +
+          "<h3>" + title + "</h3>" +
           "<p>" + esc(g.pitch[lang]) + "</p>" +
+          (stores ? '<div class="stores">' + stores + "</div>" : "") +
           '<div class="plats">' + g.platforms.map(function (p) { return "<span>" + esc(p) + "</span>"; }).join("") +
           (g.link ? '<span class="go">' + esc(UI[lang].open) + " →</span>" : "") + "</div>" +
         "</div>";
@@ -151,6 +162,7 @@
     document.getElementById("pmenuSearch").setAttribute("aria-label", UI[lang].pSearch);
     renderPrivacy();
     document.getElementById("countGames").textContent = GAMES.length;
+    document.getElementById("countLive").textContent = GAMES.filter(function (g) { return g.status === "live"; }).length;
     renderShots();
     renderFilters();
     renderGrid();

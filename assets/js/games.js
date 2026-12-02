@@ -1,7 +1,8 @@
 // Every game on the site. Edit this file to add a game or change its text;
 // index.html and site.js render everything from here.
 //
-// status: "soon"  — finished, on its way to the stores
+// status: "live"  — out in a store; list the store pages in `stores`
+//         "soon"  — finished, in store review or testing
 //         "dev"   — in development
 //         "proto" — early prototype
 // group:  sport | tycoon | casual | puzzle  (the filter chips)
@@ -24,6 +25,51 @@ window.GAMES = [
     link: "no9/"
   },
   {
+    id: "okaan-run",
+    name: "OKAAN RUN",
+    status: "live",
+    group: "casual",
+    icon: "img/games/okaan-run.webp",
+    platforms: ["iOS", "Android"],
+    genre: { tr: "Sonsuz koşu", en: "Endless runner" },
+    pitch: {
+      tr: "Rakipleri atlat, kayarak geç, çilekleri topla: neşeli bir 3D futbol koşusu.",
+      en: "Dodge rivals, slide under tackles and collect strawberries in a light-hearted 3D football runner."
+    },
+    stores: [{ name: "App Store", url: "https://apps.apple.com/app/id6838221069" }],
+    link: "okaan-run/"
+  },
+  {
+    id: "cozy-laundromat",
+    name: "Cozy Laundromat Tycoon",
+    status: "live",
+    group: "tycoon",
+    icon: "img/games/cozy-laundromat.webp",
+    platforms: ["iOS", "Android"],
+    genre: { tr: "İşletme", en: "Tycoon" },
+    pitch: {
+      tr: "Küçük, sıcak bir mahalle çamaşırhanesini makine makine büyüt. Aldığın her şey dükkânda görünür.",
+      en: "Grow a small, cosy neighbourhood laundromat one machine at a time. Everything you buy shows up in the shop."
+    },
+    stores: [{ name: "App Store", url: "https://apps.apple.com/app/id6838600983" }],
+    link: "cozy-laundromat/"
+  },
+  {
+    id: "kahve",
+    name: "Kahveciler Kralı",
+    status: "live",
+    group: "tycoon",
+    icon: "img/games/kahve.webp",
+    platforms: ["iOS", "Android"],
+    genre: { tr: "İşletme", en: "Tycoon" },
+    pitch: {
+      tr: "Mahalle kahvehanesini çay, Türk kahvesi, tavla ve okeyle bir kahvehane imparatorluğuna dönüştür.",
+      en: "Turn a neighbourhood coffeehouse into an empire of tea, Turkish coffee, backgammon and okey."
+    },
+    stores: [{ name: "App Store", url: "https://apps.apple.com/app/id6833582291" }],
+    link: "kahve/"
+  },
+  {
     id: "teknik-direktor",
     name: "Teknik Direktör",
     status: "dev",
@@ -40,7 +86,7 @@ window.GAMES = [
   {
     id: "night-market",
     name: "Night Market Tycoon",
-    status: "dev",
+    status: "soon",
     group: "tycoon",
     icon: "img/games/night-market.webp",
     platforms: ["iOS", "Android"],
@@ -50,20 +96,6 @@ window.GAMES = [
       en: "Turn an empty square into a night market full of street food from around the world."
     },
     link: "night-market/"
-  },
-  {
-    id: "cozy-laundromat",
-    name: "Cozy Laundromat Tycoon",
-    status: "dev",
-    group: "tycoon",
-    icon: "img/games/cozy-laundromat.webp",
-    platforms: ["iOS", "Android"],
-    genre: { tr: "İşletme", en: "Tycoon" },
-    pitch: {
-      tr: "Küçük, sıcak bir mahalle çamaşırhanesini makine makine büyüt. Aldığın her şey dükkânda görünür.",
-      en: "Grow a small, cosy neighbourhood laundromat one machine at a time. Everything you buy shows up in the shop."
-    },
-    link: "cozy-laundromat/"
   },
   {
     id: "tiny-ferry",
@@ -108,9 +140,37 @@ window.GAMES = [
     link: "fastfood/"
   },
   {
+    id: "otowash",
+    name: "Otowash Sim",
+    status: "dev",
+    group: "tycoon",
+    icon: "img/games/otowash.webp",
+    platforms: ["iOS", "Android"],
+    genre: { tr: "Oto yıkama simülasyonu", en: "Car wash sim" },
+    pitch: {
+      tr: "Arabaları elle yıka, müşterileri memnun et, küçük oto yıkamanı kalabalık bir işletmeye dönüştür.",
+      en: "Wash cars by hand, keep customers happy and grow a small car wash into a busy business."
+    },
+    link: "otowash/"
+  },
+  {
+    id: "burger",
+    name: "Burger Restaurant",
+    status: "proto",
+    group: "tycoon",
+    icon: "img/games/burger.webp",
+    platforms: ["iOS", "Android"],
+    genre: { tr: "Restoran işletmesi", en: "Restaurant tycoon" },
+    pitch: {
+      tr: "Sipariş al, pişir, arabaya servis penceresini çalıştır, küçük tezgâhı kalabalık bir restorana dönüştür.",
+      en: "Take orders, cook, run the drive-through and grow a small counter into a busy restaurant."
+    },
+    link: "burger/"
+  },
+  {
     id: "donerci",
     name: "Dönerci Usta",
-    status: "soon",
+    status: "dev",
     group: "casual",
     icon: "img/games/donerci.webp",
     platforms: ["iOS", "Android"],
@@ -120,6 +180,20 @@ window.GAMES = [
       en: "Swipe to slice the spit, build the order and serve it before the customer runs out of patience."
     },
     link: "donerci/"
+  },
+  {
+    id: "cancel-chase",
+    name: "Cancel Chase: Florida Man",
+    status: "soon",
+    group: "casual",
+    icon: "img/games/cancel-chase.webp",
+    platforms: ["iOS", "Android"],
+    genre: { tr: "Sonsuz kovalamaca", en: "Endless chase" },
+    pitch: {
+      tr: "Vinnie kötü bir paylaşım yaptı, şimdi bütün internet onu neon sahil şehri Palm Paradiso'da kovalıyor. Tek parmak, bitmeyen kaçış.",
+      en: "Vinnie posted a bad take, and now the whole internet is chasing him through the neon beach city of Palm Paradiso. One thumb, endless chase."
+    },
+    link: "cancel-chase/"
   },
   {
     id: "futbol-zipla",
@@ -178,6 +252,20 @@ window.GAMES = [
     link: "lantern-harbor/"
   },
   {
+    id: "usta-masasi",
+    name: "Usta Masası",
+    status: "dev",
+    group: "puzzle",
+    icon: "img/games/usta-masasi.webp",
+    platforms: ["iOS", "Android"],
+    genre: { tr: "Restorasyon bulmacası", en: "Restoration puzzle" },
+    pitch: {
+      tr: "Tamir ustasının masasında antika objeleri doğru sırayla sök, temizle ve vitrine koy.",
+      en: "At the repairer's bench, take antiques apart in the right order, clean them and put them on display."
+    },
+    link: "usta-masasi/"
+  },
+  {
     id: "prism-relay",
     name: "Prism Relay",
     status: "proto",
@@ -220,7 +308,7 @@ window.PRIVACY = [
   { name: "Burger Restaurant", path: "burger/privacy/", icon: "img/games/burger.webp" },
   { name: "Dönerci Usta", path: "donerci/privacy/", trPath: "donerci/gizlilik/", icon: "img/games/donerci.webp" },
   { name: "Kahveciler Kralı", path: "kahve/privacy/", icon: "img/games/kahve.webp" },
-  { name: "Cancel Chase: Florida Man", path: "cancel-chase/privacy/" },
+  { name: "Cancel Chase: Florida Man", path: "cancel-chase/privacy/", icon: "img/games/cancel-chase.webp" },
   { name: "OKAAN RUN", path: "okaan-run/privacy/", icon: "img/games/okaan-run.webp" },
   { name: "Otowash Sim", path: "otowash/privacy/", icon: "img/games/otowash.webp" },
   { name: "Usta Masası", path: "usta-masasi/privacy/", icon: "img/games/usta-masasi.webp" },

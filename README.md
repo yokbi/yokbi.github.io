@@ -29,6 +29,8 @@ Plain HTML/CSS/JS, no build step.
   `futbol-draft/`, `futbol-zipla/`, `hotel-tycoon/`, `lantern-harbor/`, `otowash/`, `prism-relay/`,
   `swing-state-sprint/`, `teknik-direktor/`, `tiny-ferry/` (text from `src/data/privacy.ts` in `TinyFerry`),
   `top-sektirme/`, `usta-masasi/`.
+- `test/` — Android closed-test page: each game's Play opt-in link (`play.google.com/apps/testing/<package>`) and
+  store page. Edit `GAMES` in `test/index.html` when a game joins or leaves closed testing. `noindex`.
 - `app-ads.txt` — AdMob publisher line for every game. Must stay at the root.
 
 Local preview: `python3 -m http.server` and open http://localhost:8000.

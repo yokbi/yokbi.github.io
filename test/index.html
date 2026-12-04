@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Android Kapalı Test — Yokbi Games</title>
+<meta name="description" content="Yokbi Games'in Google Play'de kapalı testte olan Android oyunları: testçi ol, indir.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0d10'/><path d='M14 18h10l8 14 8-14h10L37 38v10H27V38z' fill='%23d6ff3d'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0d10; --bg-2: #12161b; --card: #151a20; --line: #232a33;
+  --text: #eef1f4; --muted: #9aa4af; --accent: #d6ff3d; --accent-ink: #0b0d10; --play: #3ddc84;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 var(--sans); }
+a { color: inherit; }
+img, svg { display: block; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 16px calc(40px + env(safe-area-inset-bottom)); }
+
+header.nav {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px max(16px, calc((100% - 720px) / 2 + 16px));
+  background: rgba(11, 13, 16, .85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 800 20px/1 var(--display); letter-spacing: .04em; }
+.brand em { font-style: normal; color: var(--accent); }
+.lang { margin-left: auto; border: 1px solid var(--line); background: var(--bg-2); color: var(--text); font: 600 13px/1 var(--sans); padding: 9px 12px; border-radius: 10px; cursor: pointer; }
+
+.hero { padding: 28px 0 8px; }
+.kicker { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 10px; color: var(--play); font: 600 13px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
+.kicker svg { width: 16px; height: 16px; }
+h1 { margin: 0; font: 800 clamp(34px, 9vw, 52px)/1 var(--display); letter-spacing: .01em; text-transform: uppercase; }
+h1 span { color: var(--accent); }
+.lead { margin: 12px 0 0; color: var(--muted); }
+
+.steps { list-style: none; margin: 22px 0 6px; padding: 0; display: grid; gap: 8px; counter-reset: s; }
+.steps li { counter-increment: s; display: flex; gap: 12px; align-items: flex-start; background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; font-size: 15px; }
+.steps li::before { content: counter(s); flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font: 800 16px/1 var(--display); }
+.steps b { color: var(--text); }
+.steps span { color: var(--muted); }
+
+.list { display: grid; gap: 14px; margin-top: 24px; }
+.game { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 14px; }
+.top { display: flex; gap: 14px; align-items: center; }
+.top img { width: 68px; height: 68px; border-radius: 16px; flex: none; background: var(--bg-2); }
+.top h2 { margin: 0; font: 800 24px/1.05 var(--display); letter-spacing: .01em; }
+.genre { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.pitch { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px;
+  padding: 10px 12px; border-radius: 14px; text-decoration: none; text-align: center;
+  font: 700 15px/1.15 var(--sans); border: 1px solid var(--line); background: var(--bg-2); color: var(--text);
+  -webkit-tap-highlight-color: transparent; transition: transform .1s, border-color .15s;
+}
+.btn:active { transform: scale(.97); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn-join { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn-play svg { color: var(--play); }
+.btn:hover { border-color: var(--accent); }
+.share { grid-column: 1 / -1; min-height: 40px; font-weight: 600; font-size: 13px; color: var(--muted); background: transparent; cursor: pointer; }
+.share svg { width: 16px; height: 16px; }
+
+.note { margin-top: 26px; padding: 16px; border: 1px dashed var(--line); border-radius: 16px; color: var(--muted); font-size: 14px; }
+.note a { color: var(--accent); }
+footer { margin-top: 28px; color: var(--muted); font-size: 13px; text-align: center; }
+footer a { color: var(--muted); }
+
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--text); color: var(--bg); font: 600 14px/1 var(--sans); padding: 12px 16px; border-radius: 12px; transition: .2s; }
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 360px) { .actions { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../" aria-label="Yokbi Games">
+    <svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#d6ff3d"/><path d="M14 18h10l8 14 8-14h10L37 38v10H27V38z" fill="#0b0d10"/></svg>
+    <span>YOKBI <em>GAMES</em></span>
+  </a>
+  <button class="lang" id="lang" type="button" aria-label="Language">EN</button>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <p class="kicker">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+      <span data-t="kicker"></span>
+    </p>
+    <h1 data-t="title"></h1>
+    <p class="lead" data-t="lead"></p>
+    <ol class="steps">
+      <li><div data-t="s1"></div></li>
+      <li><div data-t="s2"></div></li>
+      <li><div data-t="s3"></div></li>
+    </ol>
+  </section>
+
+  <div class="list" id="list"></div>
+
+  <div class="note" data-t="note"></div>
+
+  <footer>© 2026 Yokbi Games · <a href="../">yokbi.github.io</a></footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// Closed-testing games on Google Play (Play Console, Dec 2026).
+// join: the "Join on the web" opt-in link from the track's Testers tab; pkg gives the Play Store page.
+const GAMES = [
+  { name: "Cancel Chase: Florida Man", pkg: "com.yokbi.escapewoke", icon: "cancel-chase",
+    genre: { tr: "Sonsuz kovalamaca", en: "Endless chase" },
+    pitch: { tr: "Vinnie kötü bir paylaşım yaptı, şimdi bütün internet onu kovalıyor. Tek parmak, bitmeyen kaçış.",
+             en: "Vinnie posted a bad take, and now the whole internet is chasing him. One thumb, endless chase." } },
+  { name: "No.9: Futbolcu Kariyeri", pkg: "com.yokbi.no9", icon: "no9",
+    genre: { tr: "Futbolcu kariyeri", en: "Striker career" },
+    pitch: { tr: "Teknik direktör değilsin, 9 numarasın. Tek bir forveti altyapıdan zirveye taşı.",
+             en: "You are not the manager, you are the No.9. Take one striker from the academy to the top." } },
+  { name: "Tiny Ferry Company", pkg: "com.yokbi.tinyferry", icon: "tiny-ferry",
+    genre: { tr: "İşletme", en: "Tycoon" },
+    pitch: { tr: "Adalar arasında hat aç, filonu büyüt, kaptan işe al.",
+             en: "Open routes between islands, grow a fleet and hire captains." } },
+  { name: "OKAAN RUN", pkg: "com.yokbi.cimbomrush", icon: "okaan-run",
+    genre: { tr: "Sonsuz koşu", en: "Endless runner" },
+    pitch: { tr: "Rakipleri atlat, kayarak geç, çilekleri topla: neşeli bir 3D futbol koşusu.",
+             en: "Dodge rivals, slide under tackles and collect strawberries in a 3D football runner." } },
+  { name: "Kahveciler Kralı", pkg: "com.yokbi.kahvehanegame", icon: "kahve",
+    genre: { tr: "İşletme", en: "Tycoon" },
+    pitch: { tr: "Mahalle kahvehanesini çay, Türk kahvesi, tavla ve okeyle bir imparatorluğa dönüştür.",
+             en: "Turn a neighbourhood coffeehouse into an empire of tea, Turkish coffee, backgammon and okey." } },
+  { name: "Cozy Laundromat Tycoon", pkg: "com.yokbi.cozylaundromat", icon: "cozy-laundromat",
+    genre: { tr: "İşletme", en: "Tycoon" },
+    pitch: { tr: "Küçük, sıcak bir mahalle çamaşırhanesini makine makine büyüt.",
+             en: "Grow a small, cosy neighbourhood laundromat one machine at a time." } },
+  { name: "Night Market Tycoon", pkg: "com.yokbi.nightmarket", icon: "night-market",
+    genre: { tr: "İşletme", en: "Tycoon" },
+    pitch: { tr: "Boş bir meydanı dünyanın sokak lezzetleriyle dolu bir gece pazarına dönüştür.",
+             en: "Turn an empty square into a night market full of street food from around the world." } }
+];
+
+const T = {
+  tr: {
+    kicker: "Google Play · Kapalı test",
+    title: "Oyunlarımızı <span>ilk sen</span> dene",
+    lead: "Aşağıdaki oyunlar Android'de kapalı testte. Her oyun için iki adım: önce testçi ol, sonra Google Play'den indir.",
+    s1: "<b>Testçi ol</b> <span>— telefonda Play'e giriş yaptığın Google hesabıyla aç, \"Test kullanıcısı ol\"a dokun.</span>",
+    s2: "<b>Google Play'den indir</b> <span>— birkaç dakika sonra oyun Play'de görünür.</span>",
+    s3: "<b>Oyna, yorum bırak</b> <span>— geri bildirimini Play'deki özel yorum alanından gönderebilirsin.</span>",
+    join: "Testçi ol", play: "Play'den indir", share: "Linki paylaş", copied: "Link kopyalandı",
+    note: "\"Uygulama bulunamadı\" ya da \"testçi değilsin\" mi görüyorsun? Test, e-posta listesiyle yönetiliyor: Google hesabının e-postasını <a href=\"mailto:yokbiyahk@gmail.com?subject=Kapal%C4%B1%20test\">yokbiyahk@gmail.com</a> adresine gönder, listeye ekleyelim."
+  },
+  en: {
+    kicker: "Google Play · Closed test",
+    title: "Play our games <span>first</span>",
+    lead: "These games are in closed testing on Android. Two steps for each game: become a tester, then install from Google Play.",
+    s1: "<b>Become a tester</b> <span>— open it with the Google account you use for Play on your phone, tap \"Become a tester\".</span>",
+    s2: "<b>Install from Google Play</b> <span>— the game shows up on Play within a few minutes.</span>",
+    s3: "<b>Play and tell us</b> <span>— send feedback through the private feedback box on Play.</span>",
+    join: "Join test", play: "Get on Play", share: "Share link", copied: "Link copied",
+    note: "Seeing \"App not found\" or \"you're not a tester\"? Testing is managed by email list: send your Google account's email to <a href=\"mailto:yokbiyahk@gmail.com?subject=Closed%20test\">yokbiyahk@gmail.com</a> and we'll add you."
+  }
+};
+
+const ICON_JOIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2zm9 4c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></svg>';
+const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 2.3a1 1 0 0 0-.4.8v17.8a1 1 0 0 0 .4.8l10-9.7zM14.9 13.3l2.6 2.5-11.4 6.5zm0-2.6L6.1 1.7l11.4 6.5zm3.9 6.4 3-1.7a1 1 0 0 0 0-1.8l-3-1.7-2.8 2.6z"/></svg>';
+const ICON_SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18 16a3 3 0 0 0-2.2 1l-7-4a3 3 0 0 0 0-2l7-4A3 3 0 1 0 15 5l-7 4a3 3 0 1 0 0 6l7 4a3 3 0 1 0 3-3z"/></svg>';
+
+let saved = null;
+try { saved = localStorage.getItem("lang"); } catch (e) { /* storage blocked */ }
+let lang = (saved || navigator.language || "tr").toLowerCase().startsWith("tr") ? "tr" : "en";
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function render() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.getElementById("lang").textContent = lang === "tr" ? "EN" : "TR";
+  document.querySelectorAll("[data-t]").forEach(el => { el.innerHTML = t[el.dataset.t]; });
+  document.getElementById("list").innerHTML = GAMES.map((g, i) => {
+    const join = "https://play.google.com/apps/testing/" + g.pkg;
+    const play = "https://play.google.com/store/apps/details?id=" + g.pkg;
+    return `<article class="game">
+      <div class="top">
+        <img src="../img/games/${g.icon}.webp" alt="" width="68" height="68" loading="lazy">
+        <div><h2>${esc(g.name)}</h2><p class="genre">${esc(g.genre[lang])}</p></div>
+      </div>
+      <p class="pitch">${esc(g.pitch[lang])}</p>
+      <div class="actions">
+        <a class="btn btn-join" href="${join}" target="_blank" rel="noopener">${ICON_JOIN}${t.join}</a>
+        <a class="btn btn-play" href="${play}" target="_blank" rel="noopener">${ICON_PLAY}${t.play}</a>
+        <button class="btn share" type="button" data-i="${i}">${ICON_SHARE}${t.share}</button>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+document.getElementById("lang").addEventListener("click", () => {
+  lang = lang === "tr" ? "en" : "tr";
+  try { localStorage.setItem("lang", lang); } catch (e) { /* private mode */ }
+  render();
+});
+
+const toast = document.getElementById("toast");
+function showToast(msg) {
+  toast.textContent = msg; toast.classList.add("on");
+  clearTimeout(showToast.t); showToast.t = setTimeout(() => toast.classList.remove("on"), 1800);
+}
+
+document.getElementById("list").addEventListener("click", async e => {
+  const b = e.target.closest(".share");
+  if (!b) return;
+  const g = GAMES[b.dataset.i];
+  const url = "https://play.google.com/apps/testing/" + g.pkg;
+  if (navigator.share) {
+    try { await navigator.share({ title: g.name, text: g.name + " — " + T[lang].join, url }); } catch (_) {}
+    return;
+  }
+  try { await navigator.clipboard.writeText(url); showToast(T[lang].copied); }
+  catch (_) { prompt(g.name, url); }
+});
+
+render();
+</script>
+</body>
+</html>

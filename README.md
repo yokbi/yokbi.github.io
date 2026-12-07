@@ -26,7 +26,7 @@ Plain HTML/CSS/JS, no build step.
 - Support page + `privacy/` (EN + TR on one page) for every other Yokbi game. Each game's
   `docs/YAYIN-STANDARDI.md` lists its URLs; store listings link to them, so do not move them once a game is
   submitted: `burger/`, `cozy-laundromat/` (copied from `site/` in `CozyLaundromat`), `fastfood/` (Burger Shop),
-  `futbol-draft/`, `futbol-zipla/`, `hotel-tycoon/`, `lantern-harbor/`, `otowash/`, `prism-relay/`,
+  `futbol-draft/`, `futbol-zipla/`, `hotel-tycoon/`, `lantern-harbor/`, `otowash/`, `mirrorlit/` (eski `prism-relay/` yalnız yönlendirme),
   `swing-state-sprint/`, `teknik-direktor/`, `tiny-ferry/` (text from `src/data/privacy.ts` in `TinyFerry`),
   `top-sektirme/`, `usta-masasi/`.
 - `test/` — Android closed-test page: each game's Play opt-in link (`play.google.com/apps/testing/<package>`) and

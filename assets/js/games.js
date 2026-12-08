@@ -86,7 +86,7 @@ window.GAMES = [
   {
     id: "night-market",
     name: "Night Market Tycoon",
-    status: "soon",
+    status: "live",
     group: "tycoon",
     icon: "img/games/night-market.webp",
     platforms: ["iOS", "Android"],
@@ -95,6 +95,7 @@ window.GAMES = [
       tr: "Boş bir meydanı dünyanın sokak lezzetleriyle dolu bir gece pazarına dönüştür.",
       en: "Turn an empty square into a night market full of street food from around the world."
     },
+    stores: [{ name: "App Store", url: "https://apps.apple.com/app/id6835591572" }],
     link: "night-market/"
   },
   {
@@ -114,7 +115,7 @@ window.GAMES = [
   {
     id: "hotel-tycoon",
     name: "Hotel Tycoon",
-    status: "dev",
+    status: "live",
     group: "tycoon",
     icon: "img/games/hotel-tycoon.webp",
     platforms: ["iOS", "Android"],
@@ -123,6 +124,7 @@ window.GAMES = [
       tr: "Butik bir oteli oda oda kur, misafirleri ağırla, işletmeyi büyüt.",
       en: "Build a boutique hotel room by room, look after your guests and grow the business."
     },
+    stores: [{ name: "App Store", url: "https://apps.apple.com/app/id6841176020" }],
     link: "hotel-tycoon/"
   },
   {
@@ -184,7 +186,7 @@ window.GAMES = [
   {
     id: "cancel-chase",
     name: "Cancel Chase: Florida Man",
-    status: "soon",
+    status: "live",
     group: "casual",
     icon: "img/games/cancel-chase.webp",
     platforms: ["iOS", "Android"],
@@ -193,6 +195,7 @@ window.GAMES = [
       tr: "Vinnie kötü bir paylaşım yaptı, şimdi bütün internet onu neon sahil şehri Palm Paradiso'da kovalıyor. Tek parmak, bitmeyen kaçış.",
       en: "Vinnie posted a bad take, and now the whole internet is chasing him through the neon beach city of Palm Paradiso. One thumb, endless chase."
     },
+    stores: [{ name: "App Store", url: "https://apps.apple.com/app/id6838051587" }],
     link: "cancel-chase/"
   },
   {

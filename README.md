@@ -29,8 +29,10 @@ Plain HTML/CSS/JS, no build step.
   `futbol-draft/`, `futbol-zipla/`, `hotel-tycoon/`, `lantern-harbor/`, `otowash/`, `mirrorlit/` (eski `prism-relay/` yalnız yönlendirme),
   `swing-state-sprint/`, `teknik-direktor/`, `tiny-ferry/` (text from `src/data/privacy.ts` in `TinyFerry`),
   `top-sektirme/`, `usta-masasi/`.
-- `test/` — Android closed-test page: each game's Play opt-in link (`play.google.com/apps/testing/<package>`) and
-  store page. Edit `GAMES` in `test/index.html` when a game joins or leaves closed testing. `noindex`.
+- `test/` — test and install page, two tabs (Android / iPhone, picked from the device, `#android` / `#ios` in the URL).
+  Each game in `GAMES` in `test/index.html` has `pkg` (Play closed test: `play.google.com/apps/testing/<pkg>` + store
+  page), `ios` (App Store id, live games) and/or `tf` (TestFlight public link code: `testflight.apple.com/join/<tf>`).
+  Edit it when a game joins or leaves testing or goes live. `noindex`.
 - `app-ads.txt` — AdMob publisher line for every game. Must stay at the root.
 
 Local preview: `python3 -m http.server` and open http://localhost:8000.

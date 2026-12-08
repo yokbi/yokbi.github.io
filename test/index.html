@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Android Kapalı Test — Yokbi Games</title>
-<meta name="description" content="Yokbi Games'in Google Play'de kapalı testte olan Android oyunları: testçi ol, indir.">
+<title>Test ve İndir — Yokbi Games</title>
+<meta name="description" content="Yokbi Games oyunları: Android kapalı test, App Store ve TestFlight linkleri.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b0d10">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230b0d10'/><path d='M14 18h10l8 14 8-14h10L37 38v10H27V38z' fill='%23d6ff3d'/></svg>">
@@ -14,7 +14,7 @@
 <style>
 :root {
   --bg: #0b0d10; --bg-2: #12161b; --card: #151a20; --line: #232a33;
-  --text: #eef1f4; --muted: #9aa4af; --accent: #d6ff3d; --accent-ink: #0b0d10; --play: #3ddc84;
+  --text: #eef1f4; --muted: #9aa4af; --accent: #d6ff3d; --accent-ink: #0b0d10; --play: #3ddc84; --apple: #4da3ff;
   --display: "Barlow Condensed", "Arial Narrow", sans-serif;
   --sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: dark;
@@ -80,6 +80,14 @@ footer a { color: var(--muted); }
 .toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px); opacity: 0; pointer-events: none; background: var(--text); color: var(--bg); font: 600 14px/1 var(--sans); padding: 12px 16px; border-radius: 12px; transition: .2s; }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 22px 0 0; padding: 5px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 16px; }
+.tab { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; border: 0; border-radius: 12px; background: transparent; color: var(--muted); font: 700 15px/1 var(--sans); cursor: pointer; }
+.tab svg { width: 18px; height: 18px; }
+.tab[aria-selected="true"] { background: var(--card); color: var(--text); box-shadow: 0 0 0 1px var(--line); }
+.btn-store svg, .btn-tf svg { color: var(--apple); }
+.badge { display: inline-block; margin-left: 6px; padding: 3px 7px; border-radius: 7px; background: var(--bg-2); border: 1px solid var(--line); color: var(--muted); font: 600 11px/1 var(--sans); letter-spacing: .04em; text-transform: uppercase; vertical-align: 3px; }
+.badge.live { color: var(--accent); border-color: rgba(214, 255, 61, .35); }
+.actions.one .btn:not(.share) { grid-column: 1 / -1; }
 @media (max-width: 360px) { .actions { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -94,10 +102,7 @@ footer a { color: var(--muted); }
 
 <div class="wrap">
   <section class="hero">
-    <p class="kicker">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
-      <span data-t="kicker"></span>
-    </p>
+    <p class="kicker" id="kicker"></p>
     <h1 data-t="title"></h1>
     <p class="lead" data-t="lead"></p>
     <ol class="steps">
@@ -105,6 +110,10 @@ footer a { color: var(--muted); }
       <li><div data-t="s2"></div></li>
       <li><div data-t="s3"></div></li>
     </ol>
+    <div class="tabs" role="tablist" id="tabs">
+      <button class="tab" type="button" role="tab" data-p="android"></button>
+      <button class="tab" type="button" role="tab" data-p="ios"></button>
+    </div>
   </section>
 
   <div class="list" id="list"></div>
@@ -117,13 +126,37 @@ footer a { color: var(--muted); }
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-// Closed-testing games on Google Play (Play Console, Dec 2026).
-// join: the "Join on the web" opt-in link from the track's Testers tab; pkg gives the Play Store page.
+// Every game you can test or install early, on both platforms (Dec 2026).
+// pkg:   Android package in Play closed testing. Opt-in link: play.google.com/apps/testing/<pkg>
+// ios:   App Store id of a game that is live on the App Store (App Store Connect → App Information → Apple ID)
+// tf:    TestFlight public link code: testflight.apple.com/join/<tf>
+//        (App Store Connect → TestFlight → External group → Public Link)
+// A game shows on the Android tab when it has pkg, on the iPhone tab when it has ios or tf.
 const GAMES = [
-  { name: "Cancel Chase: Florida Man", pkg: "com.yokbi.escapewoke", icon: "cancel-chase",
+  { name: "Night Market Tycoon", pkg: "com.yokbi.nightmarket", ios: "6835591572", icon: "night-market",
+    genre: { tr: "İşletme", en: "Tycoon" },
+    pitch: { tr: "Boş bir meydanı dünyanın sokak lezzetleriyle dolu bir gece pazarına dönüştür.",
+             en: "Turn an empty square into a night market full of street food from around the world." } },
+  { name: "Cancel Chase: Florida Man", pkg: "com.yokbi.escapewoke", ios: "6838051587", icon: "cancel-chase",
     genre: { tr: "Sonsuz kovalamaca", en: "Endless chase" },
     pitch: { tr: "Vinnie kötü bir paylaşım yaptı, şimdi bütün internet onu kovalıyor. Tek parmak, bitmeyen kaçış.",
              en: "Vinnie posted a bad take, and now the whole internet is chasing him. One thumb, endless chase." } },
+  { name: "Hotel Tycoon", ios: "6841176020", icon: "hotel-tycoon",
+    genre: { tr: "Otel işletmeciliği", en: "Hotel management" },
+    pitch: { tr: "Butik bir oteli oda oda kur, misafirleri ağırla, işletmeyi büyüt.",
+             en: "Build a boutique hotel room by room, look after your guests and grow the business." } },
+  { name: "Kahveciler Kralı", pkg: "com.yokbi.kahvehanegame", ios: "6833582291", icon: "kahve",
+    genre: { tr: "İşletme", en: "Tycoon" },
+    pitch: { tr: "Mahalle kahvehanesini çay, Türk kahvesi, tavla ve okeyle bir imparatorluğa dönüştür.",
+             en: "Turn a neighbourhood coffeehouse into an empire of tea, Turkish coffee, backgammon and okey." } },
+  { name: "OKAAN RUN", pkg: "com.yokbi.cimbomrush", ios: "6838221069", icon: "okaan-run",
+    genre: { tr: "Sonsuz koşu", en: "Endless runner" },
+    pitch: { tr: "Rakipleri atlat, kayarak geç, çilekleri topla: neşeli bir 3D futbol koşusu.",
+             en: "Dodge rivals, slide under tackles and collect strawberries in a 3D football runner." } },
+  { name: "Cozy Laundromat Tycoon", pkg: "com.yokbi.cozylaundromat", ios: "6838600983", icon: "cozy-laundromat",
+    genre: { tr: "İşletme", en: "Tycoon" },
+    pitch: { tr: "Küçük, sıcak bir mahalle çamaşırhanesini makine makine büyüt.",
+             en: "Grow a small, cosy neighbourhood laundromat one machine at a time." } },
   { name: "No.9: Futbolcu Kariyeri", pkg: "com.yokbi.no9", icon: "no9",
     genre: { tr: "Futbolcu kariyeri", en: "Striker career" },
     pitch: { tr: "Teknik direktör değilsin, 9 numarasın. Tek bir forveti altyapıdan zirveye taşı.",
@@ -131,74 +164,110 @@ const GAMES = [
   { name: "Tiny Ferry Company", pkg: "com.yokbi.tinyferry", icon: "tiny-ferry",
     genre: { tr: "İşletme", en: "Tycoon" },
     pitch: { tr: "Adalar arasında hat aç, filonu büyüt, kaptan işe al.",
-             en: "Open routes between islands, grow a fleet and hire captains." } },
-  { name: "OKAAN RUN", pkg: "com.yokbi.cimbomrush", icon: "okaan-run",
-    genre: { tr: "Sonsuz koşu", en: "Endless runner" },
-    pitch: { tr: "Rakipleri atlat, kayarak geç, çilekleri topla: neşeli bir 3D futbol koşusu.",
-             en: "Dodge rivals, slide under tackles and collect strawberries in a 3D football runner." } },
-  { name: "Kahveciler Kralı", pkg: "com.yokbi.kahvehanegame", icon: "kahve",
-    genre: { tr: "İşletme", en: "Tycoon" },
-    pitch: { tr: "Mahalle kahvehanesini çay, Türk kahvesi, tavla ve okeyle bir imparatorluğa dönüştür.",
-             en: "Turn a neighbourhood coffeehouse into an empire of tea, Turkish coffee, backgammon and okey." } },
-  { name: "Cozy Laundromat Tycoon", pkg: "com.yokbi.cozylaundromat", icon: "cozy-laundromat",
-    genre: { tr: "İşletme", en: "Tycoon" },
-    pitch: { tr: "Küçük, sıcak bir mahalle çamaşırhanesini makine makine büyüt.",
-             en: "Grow a small, cosy neighbourhood laundromat one machine at a time." } },
-  { name: "Night Market Tycoon", pkg: "com.yokbi.nightmarket", icon: "night-market",
-    genre: { tr: "İşletme", en: "Tycoon" },
-    pitch: { tr: "Boş bir meydanı dünyanın sokak lezzetleriyle dolu bir gece pazarına dönüştür.",
-             en: "Turn an empty square into a night market full of street food from around the world." } }
+             en: "Open routes between islands, grow a fleet and hire captains." } }
 ];
 
 const T = {
   tr: {
-    kicker: "Google Play · Kapalı test",
     title: "Oyunlarımızı <span>ilk sen</span> dene",
-    lead: "Aşağıdaki oyunlar Android'de kapalı testte. Her oyun için iki adım: önce testçi ol, sonra Google Play'den indir.",
-    s1: "<b>Testçi ol</b> <span>— telefonda Play'e giriş yaptığın Google hesabıyla aç, \"Test kullanıcısı ol\"a dokun.</span>",
-    s2: "<b>Google Play'den indir</b> <span>— birkaç dakika sonra oyun Play'de görünür.</span>",
-    s3: "<b>Oyna, yorum bırak</b> <span>— geri bildirimini Play'deki özel yorum alanından gönderebilirsin.</span>",
-    join: "Testçi ol", play: "Play'den indir", share: "Linki paylaş", copied: "Link kopyalandı",
-    note: "\"Uygulama bulunamadı\" ya da \"testçi değilsin\" mi görüyorsun? Test, e-posta listesiyle yönetiliyor: Google hesabının e-postasını <a href=\"mailto:yokbiyahk@gmail.com?subject=Kapal%C4%B1%20test\">yokbiyahk@gmail.com</a> adresine gönder, listeye ekleyelim."
+    tabAndroid: "Android", tabIos: "iPhone",
+    android: {
+      kicker: "Google Play · Kapalı test",
+      lead: "Bu oyunlar Android'de kapalı testte. Her oyun için iki adım: önce testçi ol, sonra Google Play'den indir.",
+      s1: "<b>Testçi ol</b> <span>— telefonda Play'e giriş yaptığın Google hesabıyla aç, \"Test kullanıcısı ol\"a dokun.</span>",
+      s2: "<b>Google Play'den indir</b> <span>— birkaç dakika sonra oyun Play'de görünür.</span>",
+      s3: "<b>Oyna, yorum bırak</b> <span>— geri bildirimini Play'deki özel yorum alanından gönderebilirsin.</span>",
+      note: "\"Uygulama bulunamadı\" ya da \"testçi değilsin\" mi görüyorsun? Test, e-posta listesiyle yönetiliyor: Google hesabının e-postasını <a href=\"mailto:yokbiyahk@gmail.com?subject=Kapal%C4%B1%20test\">yokbiyahk@gmail.com</a> adresine gönder, listeye ekleyelim."
+    },
+    ios: {
+      kicker: "App Store · TestFlight",
+      lead: "Yayındaki oyunları doğrudan App Store'dan indir. Henüz yayında olmayanları TestFlight ile herkesten önce dene.",
+      s1: "<b>Yayında mı?</b> <span>— \"App Store'dan indir\"e dokun, hemen yükle.</span>",
+      s2: "<b>TestFlight</b> <span>— önce App Store'dan ücretsiz TestFlight uygulamasını kur, sonra oyunun TestFlight linkini aç ve \"Kabul et\"e dokun.</span>",
+      s3: "<b>Oyna, yorum bırak</b> <span>— TestFlight'ta ekran görüntüsü alınca geri bildirim gönderebilirsin.</span>",
+      note: "TestFlight linki \"Bu beta dolu\" ya da \"kabul etmiyor\" mu diyor? <a href=\"mailto:yokbiyahk@gmail.com?subject=TestFlight\">yokbiyahk@gmail.com</a> adresine yaz, Apple hesabının e-postasıyla davet gönderelim."
+    },
+    join: "Testçi ol", play: "Play'den indir", store: "App Store'dan indir", tf: "TestFlight'ta dene",
+    live: "Yayında", beta: "Beta", share: "Linki paylaş", copied: "Link kopyalandı"
   },
   en: {
-    kicker: "Google Play · Closed test",
     title: "Play our games <span>first</span>",
-    lead: "These games are in closed testing on Android. Two steps for each game: become a tester, then install from Google Play.",
-    s1: "<b>Become a tester</b> <span>— open it with the Google account you use for Play on your phone, tap \"Become a tester\".</span>",
-    s2: "<b>Install from Google Play</b> <span>— the game shows up on Play within a few minutes.</span>",
-    s3: "<b>Play and tell us</b> <span>— send feedback through the private feedback box on Play.</span>",
-    join: "Join test", play: "Get on Play", share: "Share link", copied: "Link copied",
-    note: "Seeing \"App not found\" or \"you're not a tester\"? Testing is managed by email list: send your Google account's email to <a href=\"mailto:yokbiyahk@gmail.com?subject=Closed%20test\">yokbiyahk@gmail.com</a> and we'll add you."
+    tabAndroid: "Android", tabIos: "iPhone",
+    android: {
+      kicker: "Google Play · Closed test",
+      lead: "These games are in closed testing on Android. Two steps for each game: become a tester, then install from Google Play.",
+      s1: "<b>Become a tester</b> <span>— open it with the Google account you use for Play on your phone, tap \"Become a tester\".</span>",
+      s2: "<b>Install from Google Play</b> <span>— the game shows up on Play within a few minutes.</span>",
+      s3: "<b>Play and tell us</b> <span>— send feedback through the private feedback box on Play.</span>",
+      note: "Seeing \"App not found\" or \"you're not a tester\"? Testing is managed by email list: send your Google account's email to <a href=\"mailto:yokbiyahk@gmail.com?subject=Closed%20test\">yokbiyahk@gmail.com</a> and we'll add you."
+    },
+    ios: {
+      kicker: "App Store · TestFlight",
+      lead: "Games that are out install straight from the App Store. Try the ones that aren't out yet early with TestFlight.",
+      s1: "<b>Already out?</b> <span>— tap \"Get on the App Store\" and install.</span>",
+      s2: "<b>TestFlight</b> <span>— first install Apple's free TestFlight app, then open the game's TestFlight link and tap \"Accept\".</span>",
+      s3: "<b>Play and tell us</b> <span>— take a screenshot in a TestFlight build to send feedback.</span>",
+      note: "TestFlight link says \"This beta is full\" or won't accept you? Write to <a href=\"mailto:yokbiyahk@gmail.com?subject=TestFlight\">yokbiyahk@gmail.com</a> and we'll invite your Apple account's email."
+    },
+    join: "Join test", play: "Get on Play", store: "Get on the App Store", tf: "Try on TestFlight",
+    live: "Out now", beta: "Beta", share: "Share link", copied: "Link copied"
   }
 };
 
+const ICON_ANDROID = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>';
+const ICON_APPLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>';
 const ICON_JOIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2zm9 4c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4z"/></svg>';
 const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.6 2.3a1 1 0 0 0-.4.8v17.8a1 1 0 0 0 .4.8l10-9.7zM14.9 13.3l2.6 2.5-11.4 6.5zm0-2.6L6.1 1.7l11.4 6.5zm3.9 6.4 3-1.7a1 1 0 0 0 0-1.8l-3-1.7-2.8 2.6z"/></svg>';
+const ICON_TF = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2.2a7.8 7.8 0 0 1 7.6 6H15a3.2 3.2 0 0 0-6 0H4.4a7.8 7.8 0 0 1 7.6-6zM12 13a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm-7.6-.8H9a3.2 3.2 0 0 0 2 2.6v5a7.8 7.8 0 0 1-6.6-7.6zm8.6 7.6v-5a3.2 3.2 0 0 0 2-2.6h4.6a7.8 7.8 0 0 1-6.6 7.6z"/></svg>';
 const ICON_SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18 16a3 3 0 0 0-2.2 1l-7-4a3 3 0 0 0 0-2l7-4A3 3 0 1 0 15 5l-7 4a3 3 0 1 0 0 6l7 4a3 3 0 1 0 3-3z"/></svg>';
 
-let saved = null;
+const links = g => ({
+  join: g.pkg && "https://play.google.com/apps/testing/" + g.pkg,
+  play: g.pkg && "https://play.google.com/store/apps/details?id=" + g.pkg,
+  store: g.ios && "https://apps.apple.com/" + (lang === "tr" ? "tr/" : "") + "app/id" + g.ios,
+  tf: g.tf && "https://testflight.apple.com/join/" + g.tf
+});
+const onPlatform = (g, p) => p === "android" ? !!g.pkg : !!(g.ios || g.tf);
+
+let saved = null, savedP = null;
 try { saved = localStorage.getItem("lang"); } catch (e) { /* storage blocked */ }
 let lang = (saved || navigator.language || "tr").toLowerCase().startsWith("tr") ? "tr" : "en";
+const isApple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const hashP = location.hash.replace("#", "");
+let platform = hashP === "ios" || hashP === "android" ? hashP : (isApple ? "ios" : "android");
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const a = (cls, href, icon, label) => `<a class="btn ${cls}" href="${href}" target="_blank" rel="noopener">${icon}${label}</a>`;
 
 function render() {
-  const t = T[lang];
+  const t = T[lang], tp = t[platform];
   document.documentElement.lang = lang;
   document.getElementById("lang").textContent = lang === "tr" ? "EN" : "TR";
-  document.querySelectorAll("[data-t]").forEach(el => { el.innerHTML = t[el.dataset.t]; });
+  document.getElementById("kicker").innerHTML = (platform === "ios" ? ICON_APPLE : ICON_ANDROID) + "<span>" + tp.kicker + "</span>";
+  document.querySelectorAll("[data-t]").forEach(el => { const k = el.dataset.t; el.innerHTML = k in tp ? tp[k] : t[k]; });
+  document.querySelectorAll(".tab").forEach(b => {
+    const p = b.dataset.p;
+    b.innerHTML = (p === "ios" ? ICON_APPLE : ICON_ANDROID) + (p === "ios" ? t.tabIos : t.tabAndroid);
+    b.setAttribute("aria-selected", p === platform);
+  });
   document.getElementById("list").innerHTML = GAMES.map((g, i) => {
-    const join = "https://play.google.com/apps/testing/" + g.pkg;
-    const play = "https://play.google.com/store/apps/details?id=" + g.pkg;
+    if (!onPlatform(g, platform)) return "";
+    const L = links(g);
+    let btns, badge = "";
+    if (platform === "android") {
+      btns = a("btn-join", L.join, ICON_JOIN, t.join) + a("btn-play", L.play, ICON_PLAY, t.play);
+    } else {
+      btns = (L.store ? a("btn-store", L.store, ICON_APPLE, t.store) : "") + (L.tf ? a("btn-tf", L.tf, ICON_TF, t.tf) : "");
+      badge = L.store ? `<span class="badge live">${t.live}</span>` : `<span class="badge">${t.beta}</span>`;
+    }
+    const one = platform === "ios" && !(L.store && L.tf);
     return `<article class="game">
       <div class="top">
         <img src="../img/games/${g.icon}.webp" alt="" width="68" height="68" loading="lazy">
-        <div><h2>${esc(g.name)}</h2><p class="genre">${esc(g.genre[lang])}</p></div>
+        <div><h2>${esc(g.name)}${badge}</h2><p class="genre">${esc(g.genre[lang])}</p></div>
       </div>
       <p class="pitch">${esc(g.pitch[lang])}</p>
-      <div class="actions">
-        <a class="btn btn-join" href="${join}" target="_blank" rel="noopener">${ICON_JOIN}${t.join}</a>
-        <a class="btn btn-play" href="${play}" target="_blank" rel="noopener">${ICON_PLAY}${t.play}</a>
+      <div class="actions${one ? " one" : ""}">
+        ${btns}
         <button class="btn share" type="button" data-i="${i}">${ICON_SHARE}${t.share}</button>
       </div>
     </article>`;
@@ -211,6 +280,14 @@ document.getElementById("lang").addEventListener("click", () => {
   render();
 });
 
+document.getElementById("tabs").addEventListener("click", e => {
+  const b = e.target.closest(".tab");
+  if (!b || b.dataset.p === platform) return;
+  platform = b.dataset.p;
+  history.replaceState(null, "", "#" + platform);
+  render();
+});
+
 const toast = document.getElementById("toast");
 function showToast(msg) {
   toast.textContent = msg; toast.classList.add("on");
@@ -220,10 +297,10 @@ function showToast(msg) {
 document.getElementById("list").addEventListener("click", async e => {
   const b = e.target.closest(".share");
   if (!b) return;
-  const g = GAMES[b.dataset.i];
-  const url = "https://play.google.com/apps/testing/" + g.pkg;
+  const g = GAMES[b.dataset.i], L = links(g);
+  const url = platform === "android" ? L.join : (L.tf || L.store);
   if (navigator.share) {
-    try { await navigator.share({ title: g.name, text: g.name + " — " + T[lang].join, url }); } catch (_) {}
+    try { await navigator.share({ title: g.name, url }); } catch (_) {}
     return;
   }
   try { await navigator.clipboard.writeText(url); showToast(T[lang].copied); }

@@ -269,18 +269,19 @@ window.GAMES = [
     link: "usta-masasi/"
   },
   {
-    id: "prism-relay",
-    name: "Prism Relay",
-    status: "proto",
+    id: "mirrorlit",
+    name: "Mirrorlit",
+    status: "live",
     group: "puzzle",
-    icon: "img/games/prism-relay.webp",
+    icon: "img/games/mirrorlit.webp",
     platforms: ["iOS", "Android"],
     genre: { tr: "Işık bulmacası", en: "Light puzzle" },
     pitch: {
       tr: "Aynaları ve prizmaları döndür, ışını hedefe ulaştır, yıldızları uyandır.",
       en: "Turn mirrors and prisms, bend the beam onto its targets and wake the stars."
     },
-    link: "prism-relay/"
+    stores: [{ name: "App Store", url: "https://apps.apple.com/app/id6845384123" }],
+    link: "mirrorlit/"
   },
   {
     id: "swing-state",
@@ -319,6 +320,6 @@ window.PRIVACY = [
   { name: "Top Sektirme", path: "top-sektirme/privacy/", icon: "img/games/top-sektirme.webp" },
   { name: "Futbol Draft 5-0", path: "futbol-draft/privacy/", icon: "img/games/futbol-draft.webp" },
   { name: "Lantern Harbor", path: "lantern-harbor/privacy/", icon: "img/games/lantern-harbor.webp" },
-  { name: "Prism Relay", path: "prism-relay/privacy/", icon: "img/games/prism-relay.webp" },
+  { name: "Mirrorlit", path: "mirrorlit/privacy/", icon: "img/games/mirrorlit.webp" },
   { name: "Swing State Sprint", path: "swing-state-sprint/privacy/", icon: "img/games/swing-state.webp" }
 ];

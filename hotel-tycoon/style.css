@@ -34,3 +34,4 @@ nav a.home { color: var(--text); font-weight: 700; text-decoration: none; }
 .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 4px 20px 12px; margin: 20px 0; }
 .card h2 { margin-top: 16px; }
 article + article { border-top: 1px solid var(--border); margin-top: 48px; }
+article[id] a[href^="mailto:"] { overflow-wrap: anywhere; }

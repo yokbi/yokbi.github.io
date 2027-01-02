@@ -10,7 +10,10 @@ Plain HTML/CSS/JS, no build step.
   `burger.webp`, `otowash.webp` and `usta-masasi.webp` are placeholders: those games have no icon in their repos yet.
   `cancel-chase.webp` is the app icon from `Assets/_Project/Art/Icon/icon-1024.png` in `escapewoke`.
 - A game that is out in a store gets `status: "live"` and its store pages in `stores` in `games.js`; the home
-  page shows the store button on its card, and its support page links to the store too.
+  page features only live games with a public HTTPS store URL. Its cards, genre filters and
+  counts share that released catalog. Supported URLs: public Apple App Store listings and Google
+  Play app-detail pages. Verify the listing publicly before marking a game live; closed tests do not count.
+  Keep unreleased entries and their support/privacy URLs for testers and store review.
 - `no9/` — No.9 support page and privacy policy. Their source of truth is `docs/site/` in the
   `oyuncusimulator` repository; the App Store listing links to these URLs, so do not move them.
 - `donerci/` — Dönerci Usta (Doner Master) support page, `privacy/` (EN) and `gizlilik/` (TR + KVKK).
@@ -36,3 +39,7 @@ Plain HTML/CSS/JS, no build step.
 - `app-ads.txt` — AdMob publisher line for every game. Must stay at the root.
 
 Local preview: `python3 -m http.server` and open http://localhost:8000.
+
+Optional storefront regression (Python Playwright + Chromium): run `python _checks/homepage_smoke.py`.
+Set `CHROMIUM_EXECUTABLE` to use an existing Chromium installation. The check starts its own
+loopback server, tests both languages and viewport types, and does not make store requests.

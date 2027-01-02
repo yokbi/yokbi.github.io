@@ -13,7 +13,7 @@ window.GAMES = [
   {
     id: "no9",
     name: "No.9",
-    status: "soon",
+    status: "live",
     group: "sport",
     icon: "img/games/no9.webp",
     platforms: ["iOS", "Android"],
@@ -22,6 +22,7 @@ window.GAMES = [
       tr: "Teknik direktör değilsin, 9 numarasın. Tek bir forveti altyapıdan zirveye taşı.",
       en: "You are not the manager, you are the No.9. Take one striker from the academy to the top."
     },
+    stores: [{ name: "App Store", url: "https://apps.apple.com/app/id6833599518" }],
     link: "no9/"
   },
   {

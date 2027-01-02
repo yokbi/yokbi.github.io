@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yokbi Games</title>
-  <meta name="description" content="Yokbi Games: bağımsız mobil, PC ve web oyunları. No.9 futbolcu kariyeri ve yapım aşamasındaki diğer oyunlar.">
+  <meta name="description" content="Yokbi Games’in yayındaki bağımsız oyunlarını keşfet ve mağaza bağlantılarından indir.">
   <meta property="og:title" content="Yokbi Games">
-  <meta property="og:description" content="Independent mobile, PC and web games. No.9: Striker Career, and what's next.">
+  <meta property="og:description" content="Explore released indie games from Yokbi Games and find their official store pages.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://yokbi.github.io/">
   <meta property="og:image" content="https://yokbi.github.io/img/games/no9.webp">
@@ -43,7 +43,7 @@
 
   <main id="top">
     <!-- Featured: No.9 -->
-    <section class="hero">
+    <section class="hero" id="featured" hidden>
       <div class="hero-copy">
         <p class="kicker"><span class="pulse"></span><span data-t="heroKicker"></span></p>
         <h1 class="hero-title">No.9<span data-t="heroSubtitle"></span></h1>
@@ -54,10 +54,7 @@
           <li data-t="heroP3"></li>
         </ul>
         <div class="cta">
-          <span class="btn btn-store" aria-disabled="true">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5v5.4l3.6 2.1-.8 1.4L11 13.1V7z"/></svg>
-            <span><small data-t="storeSoonSmall"></small><b>App Store</b></span>
-          </span>
+          <a class="btn btn-store" id="featuredStore" data-t="featuredDownload"></a>
           <a class="btn btn-ghost" href="no9/" data-t="heroMore"></a>
         </div>
       </div>
@@ -65,9 +62,8 @@
     </section>
 
     <section class="strip" aria-label="Studio in numbers">
-      <div><b id="countGames">20</b><span data-t="statGames"></span></div>
-      <div><b id="countLive">3</b><span data-t="statLive"></span></div>
-      <div><b>4</b><span data-t="statPlatforms"></span></div>
+      <div><b id="countGames"></b><span data-t="statGames"></span></div>
+      <div><b id="countGroups"></b><span data-t="statGroups"></span></div>
       <div><b>TR · EN</b><span data-t="statLangs"></span></div>
     </section>
 
